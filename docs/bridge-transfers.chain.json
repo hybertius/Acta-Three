@@ -48,5 +48,15 @@
     "ref": "84ca5a123be0af549a8e40f365197c786e1c047c",
     "pubKey": "MCowBQYDK2VwAyEAkvIhcei9orXHFK3FZ3gG9V3sdJNZFLSCjuOGuVsnNio=",
     "signature": "UiX/8W2VLPYSo82TqKP2mTd9jyyY06OLZQgzpIEd4R54bCGw3KqbNcD4dmUasS0x0bAAnTpmSznRCozRSY6fAg=="
+  },
+  {
+    "schema": "acta-chain-link/1",
+    "kind": "code-transfer",
+    "contentSha256": "ea2b416835bc1a19bccb73163d8b1c0cde724bde68caa6464aa9787334a1cd05",
+    "prevSha256": "a0f7bfdc82f473162c2bb90034193c38059ee5b657110fe6996d06d63cddfe0c",
+    "from": "Acta-Diurna",
+    "ref": "199f1bdcf7350ceac70a971d27cbcd98647c596c",
+    "pubKey": "MCowBQYDK2VwAyEAkvIhcei9orXHFK3FZ3gG9V3sdJNZFLSCjuOGuVsnNio=",
+    "signature": "xWoQY5leVvB9ZxP05M4RzslUmsjeWYfyNPmOQ3TVskbEiRo+FtWATXeJp98B0LOjInD9q3264rSZu9pEmaf1Bw=="
   }
 ]
