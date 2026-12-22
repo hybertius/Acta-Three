@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ppk
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+.netrc
+.npmrc
+secrets.json
+credentials.json
+*.secret
+
+# Build output
+dist/
+build/
+
+# Preserved local packages, kept off the published surfaces
+# Naming - Dist + Date. Example: "Dist 2026-12-16"
+Older Builds/Previous Dists/
+
+# Editor and system files
+.vscode/*
+!.vscode/mcp.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Local tooling
+.qoder/
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# MCP specific files
+mcp.json
+.vscode/mcp.json

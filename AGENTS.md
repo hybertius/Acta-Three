@@ -1,0 +1,124 @@
+# Acta-Three — notes for agents
+
+Plain facts about this repository, written 2026-12-22 by Sloth and Qoder. They
+describe how things are here; they are not orders. The house rules come from
+Acta Diurna's `AGENTS.md`, adjusted to what is true here.
+
+## What this is
+
+- A static, build-free web app: HTML, CSS and ES modules in `src/`, with no
+  dependencies and no server. The default branch is `master`.
+- A **third sibling variant** of Acta Diurna, at
+  `https://github.com/hybertius/Acta-Three` (public). The live app visitors land
+  on is `Acta-Diurna`; `Acta-Diurnas` is the first copy variant. This one is
+  separate from the four public surfaces (Cairns archive, wiki, gallery, live
+  Acta Diurna) and is **not published to GitHub Pages** — it has no live site.
+- Started 2026-12-22 from `Acta-Diurna` at `8c11594`, files copied without git
+  history and committed fresh, because git history cannot cross between hash
+  formats. Interface strings, `<title>` and README say Acta-Three.
+- Everything a visitor keeps stays in that browser's `localStorage`; nothing is
+  sent anywhere.
+
+## SHA-256 specifics (read before any git cross-operation)
+
+- **This repository uses the SHA-256 object format.** `git init --object-format=sha256`
+  created it; `.git/config` has `repositoryformatversion = 1` and
+  `extensions.objectformat = sha256`. The two siblings (`Acta-Diurna` and
+  `Acta-Diurnas`) are both **SHA-1** — verify rather than assume.
+- **Check format properly, not by ID length.** Local:
+  `git rev-parse --show-object-format` (`sha256` vs `sha1`). On GitHub:
+  `gh api repos/<owner>/<repo>/hash-algorithm`. GitHub's own docs warn against
+  inferring from object ID length; 40/64 hex length is corroboration only.
+- **Never push or fetch to or from a SHA-1 repo.** Git refuses with
+  `fatal: mismatched algorithms: client …; server …`. It does not convert.
+  `extensions.compatObjectFormat` does not bridge across repositories (tested
+  2026-12-22 on git 2.56.1) — leave it unset.
+- **Port between variants with patches, not refs.** `git format-patch … |
+  git -C <target> am` moves content and creates new commits under the target's
+  hash algorithm; `git apply` moves uncommitted diffs. Expect conflicts to be
+  resolved by hand, especially around `app.js` storage keys, `locale.js`,
+  tests and this README — see below for which differences are deliberate.
+- **On GitHub, `hash_algorithm` cannot be changed after creation.** To make a
+  different-format repo you must create a new one and carry files/patches over.
+
+## Storage keys and backup format (deliberate differences)
+
+- `src/scripts/app.js` uses `acta-three.` for its six `localStorage` keys; the
+  siblings use `acta-diurna.` and `acta-diurnas.`. Keep them distinct — GitHub
+  Pages serves every project site on one origin (`hybertius.github.io`), so
+  shared keys would mix visitors' piles if two variants were ever both served.
+- `LEGACY_PLANS_STORAGE_KEY = "training-planner.scheduled-activities.v1"` is
+  unchanged on purpose, as in both siblings.
+- **Backup format strings stay `acta-diurna-backup` and `acta-diurna-writing`.**
+  Do not rename them to `acta-three-*`: cross-variant backup import depends on
+  them, and `tests/reliability.test.mjs` asserts them. Only the `.`-suffixed
+  `localStorage` keys differ per variant.
+- Tests carry the same `acta-three.` keys in `tests/reliability.test.mjs`,
+  `tests/stoneDrift.test.mjs` and `tests/goneSource.test.mjs`. Any future port
+  from a sibling must rewrite `acta-diurna.` → `acta-three.` in those four files
+  without touching `acta-diurna-backup` / `acta-diurna-writing`.
+
+## Running and checking
+
+- Tests (Node 24, no install step): `node --test tests/reliability.test.mjs`,
+  `node --test tests/stoneDrift.test.mjs` and `node --test tests/goneSource.test.mjs`.
+  At creation (2026-12-22) all three suites pass.
+- Local preview: `python -m http.server 8000` from the repository root, then
+  `http://localhost:8000/src/`. Use HTTP, never `file://`, when checking storage.
+- Interface strings live in `src/scripts/locale.js`. The English and Swedish
+  catalogues share keys, and a parity test checks that they match.
+- Two locale guards, neither covering a key missing from both catalogues: the
+  parity test (`tests/reliability.test.mjs`, around `:542` at creation) compares
+  the en and sv key sets, and the render test scans rendered HTML only for
+  leftovers matching `planner|plan|plans|backup|week|notice|warning`. A leaked
+  token outside those prefixes passes the render test; `translate` throws on a
+  missing key rather than rendering it.
+- A browser smoke pass lives in `docs/browser-smoke-checks.md` (written for the
+  four public surfaces). Run checks against a local server on a fresh port or a
+  private browser profile so `localStorage` from one walk does not leak into the
+  next; never run them against a published site.
+
+## Publishing
+
+- Pushing does **not** deploy. `.github/workflows/publish-static.yml` runs only
+  on `workflow_dispatch` on `master`, and GitHub Pages is **not enabled** for
+  this repository — running that workflow today would fail at the Pages steps.
+- Starting any workflow run is a deploy-like action: it waits for Sloth's word
+  in the conversation (`SLOTH_SAID_DEPLOY=1` marker for the push guard).
+- Only the files listed in `tools/prepare-static.mjs` would be packaged into
+  `dist/`; `docs/`, `tests/` and `AGENTS.md` stay out of the package.
+
+## Push guard note for this repo
+
+As of 2026-12-22, `~/.qoder/hooks/push-guard.mjs` does **not** list `Acta-Three`
+in its `NAME_CHECKED` or `DEPLOYS_ON_PUSH` sets, so the hook's name scan will not
+run on pushes here (and a push still needs `SLOTH_SAID_PUSH=1`). Apply the name
+and email rule below by hand before pushing: scan outgoing commit messages,
+added lines and file paths, never bare `owner/repo` slugs in text — use full
+`https://github.com/…` URLs. Adding `Acta-Three` to the hook is Sloth's call.
+
+## How the docs are kept
+
+- Older docs keep their original sentences; a dated note goes beside a stale line
+  rather than over it.
+- When a front-door document (the README) goes stale, retire the whole file with
+  dignity instead of layering dated updates on top: move it to a dated archive,
+  add a "superseded by" header, and re-base a clean current one that cross-links
+  back. Nothing in this repo is published to a site, so a `docs/` archive stays
+  unpublished either way.
+  Example command: `git mv README.md "docs/Readme Iterations/README-YYYY-MM-DD.md"`
+
+## Names and commits
+
+- Real names, email addresses and other sensitive information stay out of file
+  contents, commit messages and published content. Chosen public handles are
+  attribution, not exposure — a handle marks who is speaking, not a secret kept.
+  Checkable rule: if names or addresses appear which are not covered by existing
+  agreements, treat them as sensitive, then ask to clarify. If uncertainty arises
+  regarding the information being handled, treat it as sensitive until
+  clarification has been requested and has arrived.
+- When collaborating, include all contributors in the commit message in any order:
+  "By (contributor X) and (contributor Y)", extending beyond two in the same
+  manner. Shortened from e.g. "Built together by Sloth and Qoder" — an intentional
+  change: same meaning, less writing, and the brevity is an outcome. Previous
+  commits remain the same.
