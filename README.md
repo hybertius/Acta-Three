@@ -85,3 +85,24 @@ at `https://hybertius.github.io/Acta-Three/`.)*
 word and run `51032118395` on `6e69dc3` published it green; the address above
 answers 200. Pushing still never deploys — publishing stays a hand-started run
 on your word.)*
+
+## Chain links — a base the other two can evolve from
+
+*(Added 2026-12-22, Sloth and Qoder. Committed locally; not pushed to GitHub yet.)*
+
+Git cannot share object ancestry between SHA-256 Acta-Three and SHA-1 Acta Diurna
+/ Acta-Diurnas, and that wall runs both ways. So code versions and public log
+entries share **one chain link format** carried explicitly with patches and
+entries: a SHA-256 digest of the content, the digest of the previous link
+(`prevSha256`), and an Ed25519 signature from a trusted signing key.
+
+Verification is **public-only** — like checking a TPM's public attestations —
+never decrypting, never loading private keys, never calling GnuPG. Sensitive
+log text stays protected by GPG encryption; the chain proves integrity, order
+and signer identity, not that content is non-sensitive.
+
+- Spec: `docs/link-chain.md`
+- Module (browser and Node via WebCrypto): `src/scripts/link-chain.js`
+- Offline CLI (sign / verify / verify-patch / keygen outside repos): `tools/link-chain.mjs`
+- Tests (including a real cross-format patch transfer between scratch SHA-256
+  and SHA-1 git repos): `node --test tests/linkChain.test.mjs`

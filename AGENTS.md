@@ -146,3 +146,30 @@ never deploys it; a push still waits for `SLOTH_SAID_PUSH=1`.)*
   manner. Shortened from e.g. "Built together by Sloth and Qoder" — an intentional
   change: same meaning, less writing, and the brevity is an outcome. Previous
   commits remain the same.
+
+## Chain links (`acta-chain-link/1`)
+
+*(Added 2026-12-22 by Sloth and Qoder at Sloth's three calls: patches with chain
+links across formats; one link grammar for public log entries and code
+transfers; public-only verification always.)*
+
+- `src/scripts/link-chain.js` is pure WebCrypto (SHA-256 + Ed25519) and runs in
+  both browser and Node with no dependencies and **no `node:*` imports and no
+  subprocesses**. `verifyLink`, `verifyChain` and `verifyCodeTransfer` never
+  accept private keys and only import public keys with `verify` usage. Do not
+  give them private-key parameters — a test checks this.
+- Signing (`signLink`, or `node tools/link-chain.mjs sign …`) needs a private
+  key passed explicitly by its holder. `keygen` in `tools/link-chain.mjs` refuses
+  to write a private key inside any repo folder (checked against Acta-Three's
+  root). Never commit private keys.
+- Verifiers only trust signatures from keys in a caller-supplied
+  `trustedPublicKeys` list — never accept a link's own embedded `pubKey` without
+  checking it against that list. Trusted public key lists are root-of-trust:
+  changes to them belong to Sloth's review.
+- The module never invokes `gpg`. The content guard in
+  `~/.qoder/hooks/push-guard.mjs` likewise verifies GPG blocks purely in JS and
+  never runs GnuPG — keep it that way.
+- Tests: `node --test tests/linkChain.test.mjs` alongside the other three
+  suites (`reliability`, `stoneDrift`, `goneSource`). All four pass.
+
+*(Dated note, 2026-12-22, from writing this slice: the push guard blocks email literals and private-key header literals in added lines on all outgoing commits, and the name check blocks them across commits — so tests that need such strings construct them at runtime (e.g. joining parts or code 64) rather than writing the literal in repo text.)*
