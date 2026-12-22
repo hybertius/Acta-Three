@@ -16,7 +16,7 @@
   <main>
     <h1>Public logs — notice</h1>
     <p><a href="./public-logs.html">Back to public logs</a> · <a href="./public-log-compose.html">Compose</a></p>
-    <p><strong>Version:</strong> v1. Plain wording of what crosses, what does not, and how to withdraw.</p>
+    <p><strong>Version:</strong> v1.1.</p>
 
     <section>
       <h2>1. What is published — and what never is</h2>
@@ -36,25 +36,21 @@
     </section>
 
     <section>
-      <h2>3. Consent — the two checkboxes</h2>
-      <p>The compose page asks you to tick two separate boxes yourself before a packet can be downloaded or opened in mail:</p>
-      <ol>
-        <li>Consent to public posting of the exact text shown in the canonical preview, as described in this notice.</li>
-        <li>Self-declaration that you are allowed to share this text and can lawfully consent to publishing it.</li>
-      </ol>
-      <p>These boxes record your self-declaration; they are not identity or age verification. Your downloaded packet includes a private envelope recording which notice version, which exact notice text hash and which label texts were ticked — that envelope is kept only in the review mailbox as a record of consent and never enters the public files. You can withdraw consent later by email (see below).</p>
+      <h2>3. What the toggles mean</h2>
+      <p>Ticking both boxes is what unlocks the download and mail buttons on the compose page, and states two things: you agree to public posting of the exact text shown in the canonical preview, and you confirm you are allowed to share it and can consent to publishing it. Unticked, nothing can be downloaded as a submission packet from the page.</p>
+      <p>Your downloaded packet includes a private envelope recording which notice version, notice text hash and label texts were ticked. That envelope travels only inside your email to the review mailbox while correspondence is kept (see section 5) and never enters the public log files. You can withdraw later by email (see section 4).</p>
     </section>
 
     <section>
-      <h2>4. Withdrawal, erasure and what stays on the internet</h2>
-      <p>To withdraw an entry, email <a href="mailto:lorecairns@proton.me">lorecairns@proton.me</a> from <strong>the same email address you sent the entry from</strong>, quoting its entry ID (for example <code>log-0001</code>). Matching the original sender is how we know a withdrawal request is yours.</p>
-      <p>What happens on withdrawal: the entry's text is removed from the published log files and the page shows <em>"Withdrawn by the author"</em> in that slot. Its chain position stays intact and the chain continues to verify — entry numbers do not shift for anyone else.</p>
-      <p>Honest limits: earlier versions of log files committed to the public GitHub repository remain in older commits of git history unless separately purged (git history rewriting also changes commit hashes, so purges are requested deliberately rather than done automatically — mention it in your withdrawal email if you want it requested). If your entry was published as GPG ciphertext, earlier git history only ever held ciphertext. Once anything has been public on the internet, others may also have copied it, which cannot be guaranteed to be recalled. For data-protection enquiries or complaints, you can also contact your national data protection authority (in Sweden, IMY — Integritetsskyddsmyndigheten).</p>
+      <h2>4. Withdrawal and limits</h2>
+      <p>To withdraw an entry, email <a href="mailto:lorecairns@proton.me">lorecairns@proton.me</a> quoting its entry ID (for example <code>log-0001</code>). While the original submission mail is still held we match your sender address against it; after it has been cleared, keep your downloaded packet or original copy at hand so we have something to match. If nothing remains to match against, we cannot confirm it is yours.</p>
+      <p>Withdrawal removes the text from the live log pages; its chain position stays and the chain still verifies. Earlier commits in the public GitHub repository can retain older published text unless a history purge is separately requested (purging rewrites commit hashes, so it is done deliberately on request — say so in your email). Plaintext already public on the internet may have been copied by others; GPG-sealed entries never put plaintext into git history.</p>
     </section>
 
     <section>
       <h2>5. Mailbox data and retention</h2>
-      <p>Correspondence goes directly to the review mailbox (<a href="mailto:lorecairns@proton.me">lorecairns@proton.me</a>) — email or its provider, without a third-party web form service in between. Your email address and original message are kept in that mailbox as the record of your consent and as proof for any later withdrawal request. Review emails are kept while needed for review and are retained for up to 12 months after the last correspondence on your entry so withdrawal requests can be verified, then deleted unless needed for an ongoing issue. No advertising trackers or third-party analytics run on these pages.</p>
+      <p>Correspondence goes directly to the review mailbox (<a href="mailto:lorecairns@proton.me">lorecairns@proton.me</a>) — no third-party web form service in between. <strong>If your stone gets published — a copy is at hand.</strong> Keep your downloaded packet or your own copy of the text: we don't keep personal details or your email after publication. Mailbox copies are cleared promptly once an entry is published, or at most within 2 months depending on mail volume. Entries not published are deleted once review is finished.</p>
+      <p>No advertising trackers or third-party analytics run on these pages.</p>
       <p>Keeper / contact: Sloth (L.O.R.E. Cairns) · <a href="mailto:lorecairns@proton.me">lorecairns@proton.me</a></p>
     </section>
   </main>
