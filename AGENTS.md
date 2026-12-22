@@ -77,6 +77,10 @@ Acta Diurna's `AGENTS.md`, adjusted to what is true here.
   four public surfaces). Run checks against a local server on a fresh port or a
   private browser profile so `localStorage` from one walk does not leak into the
   next; never run them against a published site.
+  - *(Dated note, 2026-12-22: "never" is now **Ask, not Never**, at Sloth's word.
+    Published-site browser checks are allowed when Sloth asks or in a routine
+    operation, otherwise after asking first. Never write into a real pile; on
+    this app's published origin use a separate/private profile or clean up.)*
 
 ## Publishing
 
@@ -94,6 +98,14 @@ not a branch — so a manual `publish-static.yml` run on `master` can publish to
 `https://hybertius.github.io/Acta-Three/`. Pushing never starts it. Once it has
 published, it is a live public surface: smoke checks only against local preview,
 never the published site.)*
+
+*(Dated note, 2026-12-22, later still: it **is published now**. Sloth said deploy;
+run `51032118395` on `6e69dc3` finished green and
+`https://hybertius.github.io/Acta-Three/` answers 200, checked at HTTP level —
+`AGENTS.md`, `README.md`, `tests/` and `docs/` all 404, `acta-three.` keys served,
+live `Acta-Diurna` unaffected. Later the same day Sloth also changed "never
+browser-check a published site" to **Ask**: welcome when he asks or in a routine
+operation, otherwise after asking first, and never writing into a real pile.)*
 
 ## Push guard note for this repo
 

@@ -80,3 +80,8 @@ now enabled on the repository with build source set to GitHub Actions. Pushing
 still deploys nothing — the workflow runs only when started by hand on
 `master` — and until that first run finishes green there is still no live site
 at `https://hybertius.github.io/Acta-Three/`.)*
+
+*(Dated note, 2026-12-22, later still: it **is live now**. Sloth gave the deploy
+word and run `51032118395` on `6e69dc3` published it green; the address above
+answers 200. Pushing still never deploys — publishing stays a hand-started run
+on your word.)*
