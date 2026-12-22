@@ -73,3 +73,10 @@ GitHub Pages is not enabled for this repository — starting that workflow by ha
 would fail at the Pages steps unless Pages is first set up, which is a separate
 decision for Sloth to make. `tools/prepare-static.mjs` can build the app-only
 package locally at any time (`node tools/prepare-static.mjs` writes `dist/`).
+
+*(Dated note, 2026-12-22, later the same day: Sloth asked to prepare Acta-Three for
+publishing, and confirmed the public repo should be publishable. GitHub Pages is
+now enabled on the repository with build source set to GitHub Actions. Pushing
+still deploys nothing — the workflow runs only when started by hand on
+`master` — and until that first run finishes green there is still no live site
+at `https://hybertius.github.io/Acta-Three/`.)*

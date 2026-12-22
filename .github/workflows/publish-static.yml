@@ -1,6 +1,8 @@
-# Acta-Three: manual-only publish workflow carried over from Acta Diurna, kept inert.
-# Nothing here runs on push, and GitHub Pages is not enabled for this repository.
-# Starting it by hand on master would test and package the app-only dist, then attempt Pages.
+# Publishes Acta-Three to its own GitHub Pages address, https://hybertius.github.io/Acta-Three/.
+# Started by hand only on master: a push never deploys. Runs the reliability tests, builds the
+# app-only package with tools/prepare-static.mjs, and uploads that package as the Pages artifact,
+# so what goes live is a dist copy rather than the repository. Nothing here touches the SHA-1
+# siblings, which publish (or do not) through their own workflows.
 name: Publish static site
 
 on:

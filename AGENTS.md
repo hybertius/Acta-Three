@@ -88,6 +88,13 @@ Acta Diurna's `AGENTS.md`, adjusted to what is true here.
 - Only the files listed in `tools/prepare-static.mjs` would be packaged into
   `dist/`; `docs/`, `tests/` and `AGENTS.md` stay out of the package.
 
+*(Dated note, 2026-12-22, later: Sloth asked to prepare it for publishing. Pages
+is now enabled on the repo with `build_type: workflow` — source is GitHub Actions,
+not a branch — so a manual `publish-static.yml` run on `master` can publish to
+`https://hybertius.github.io/Acta-Three/`. Pushing never starts it. Once it has
+published, it is a live public surface: smoke checks only against local preview,
+never the published site.)*
+
 ## Push guard note for this repo
 
 As of 2026-12-22, `~/.qoder/hooks/push-guard.mjs` does **not** list `Acta-Three`
@@ -96,6 +103,11 @@ run on pushes here (and a push still needs `SLOTH_SAID_PUSH=1`). Apply the name
 and email rule below by hand before pushing: scan outgoing commit messages,
 added lines and file paths, never bare `owner/repo` slugs in text — use full
 `https://github.com/…` URLs. Adding `Acta-Three` to the hook is Sloth's call.
+
+*(Dated note, 2026-12-22, later: Sloth said to include it. `Acta-Three` is now in
+`NAME_CHECKED` in `push-guard.mjs` — added lines, commit messages and file paths
+are name-checked. It is deliberately **not** in `DEPLOYS_ON_PUSH`, because a push
+never deploys it; a push still waits for `SLOTH_SAID_PUSH=1`.)*
 
 ## How the docs are kept
 
