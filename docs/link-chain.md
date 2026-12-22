@@ -130,3 +130,9 @@ chain records provenance explicitly:
 - **Signatures from `signLink` are not OpenPGP signatures.** They are plain
   Ed25519 over canonical JSON so verification needs no GnuPG and works in
   browsers and offline tools without agents or keyrings.
+
+*(Dated note, 2026-12-22, from the first dogfood bridge: on Windows `core.autocrlf`
+can check out CRLF working-tree files where another checkout holds LF. For
+confirmation links over a file's state, hash the **committed git blob bytes**
+(`git show <commit>:<path>`), not the working-tree checkout — git blobs are
+platform-independent, and that is how `L2` and `L4` were signed.)*
