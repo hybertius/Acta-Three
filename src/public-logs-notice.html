@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public logs — notice and posting terms</title>
+  <style>
+    body { margin: 0; background: #f4f1e8; color: #2c302b; font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.6; }
+    main { max-width: 48rem; margin: 2rem auto; padding: 0 1rem 3rem; }
+    section { background: #fbf9f3; border: 1px solid #ddd6c8; border-radius: 0.5rem; padding: 0.9rem 1.1rem; margin: 0.9rem 0; }
+    a { color: #47634f; }
+    code { font-family: ui-monospace, monospace; font-size: 0.88em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Public logs — notice</h1>
+    <p><a href="./public-logs.html">Back to public logs</a> · <a href="./public-log-compose.html">Compose</a></p>
+    <p><strong>Version:</strong> v1. Plain wording of what crosses, what does not, and how to withdraw.</p>
+
+    <section>
+      <h2>1. What is published — and what never is</h2>
+      <p>Only the fields shown in the <strong>canonical preview</strong> on the compose page can enter the public log: your entry text (either public plaintext or a GPG <code>PGP MESSAGE</code> block) and the optional public label you typed (if left blank, entries appear as <em>"A visitor"</em>). Nothing else.</p>
+      <p>Your email address is never published. Text you keep in your private pile, private notes, draft notes or <code>localStorage</code> is never published. Submitting a packet by email does <strong>not</strong> publish anything by itself: the keeper reviews submissions and signs a chain link by hand before anything appears. Nothing reaches the chain automatically.</p>
+    </section>
+
+    <section>
+      <h2>2. Boundaries and posting terms</h2>
+      <ul>
+        <li><strong>GPG boundary:</strong> anything sensitive or personal must be sent manually GPG-encoded (<code>-----BEGIN PGP MESSAGE-----</code>). Entries labelled GPG must contain complete GPG armor — unencrypted text in a GPG entry is refused. Public plaintext is public to anyone the moment it is published.</li>
+        <li><strong>We do not decrypt others:</strong> neither the keeper nor this site decrypts sealed entries on the page or asks anyone for a private key. Readers with the right key open ciphertext on their own devices. These logs are a way to measure and record yourself, not a tool to check, grade or value other people.</li>
+        <li><strong>Other people's data and rights:</strong> do not put another person's personal information, private correspondence, or material you have no right to publish into an entry unless they have clearly agreed to public sharing. Do not publish unlawful material or threats. Keep sensitive personal facts about yourself out of plaintext mode if you would not want them public.</li>
+        <li><strong>Label visibility:</strong> your optional public label is public even on GPG-sealed entries — leave it blank or use a nickname rather than a legal name you wish to keep private.</li>
+        <li><strong>Chain honesty:</strong> chain links record order, integrity and which signing key signed a link. They prove that a published entry has not been altered since signing, not that its contents are true or non-sensitive.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Consent — the two checkboxes</h2>
+      <p>The compose page asks you to tick two separate boxes yourself before a packet can be downloaded or opened in mail:</p>
+      <ol>
+        <li>Consent to public posting of the exact text shown in the canonical preview, as described in this notice.</li>
+        <li>Self-declaration that you are allowed to share this text and can lawfully consent to publishing it.</li>
+      </ol>
+      <p>These boxes record your self-declaration; they are not identity or age verification. Your downloaded packet includes a private envelope recording which notice version, which exact notice text hash and which label texts were ticked — that envelope is kept only in the review mailbox as a record of consent and never enters the public files. You can withdraw consent later by email (see below).</p>
+    </section>
+
+    <section>
+      <h2>4. Withdrawal, erasure and what stays on the internet</h2>
+      <p>To withdraw an entry, email <a href="mailto:lorecairns@proton.me">lorecairns@proton.me</a> from <strong>the same email address you sent the entry from</strong>, quoting its entry ID (for example <code>log-0001</code>). Matching the original sender is how we know a withdrawal request is yours.</p>
+      <p>What happens on withdrawal: the entry's text is removed from the published log files and the page shows <em>"Withdrawn by the author"</em> in that slot. Its chain position stays intact and the chain continues to verify — entry numbers do not shift for anyone else.</p>
+      <p>Honest limits: earlier versions of log files committed to the public GitHub repository remain in older commits of git history unless separately purged (git history rewriting also changes commit hashes, so purges are requested deliberately rather than done automatically — mention it in your withdrawal email if you want it requested). If your entry was published as GPG ciphertext, earlier git history only ever held ciphertext. Once anything has been public on the internet, others may also have copied it, which cannot be guaranteed to be recalled. For data-protection enquiries or complaints, you can also contact your national data protection authority (in Sweden, IMY — Integritetsskyddsmyndigheten).</p>
+    </section>
+
+    <section>
+      <h2>5. Mailbox data and retention</h2>
+      <p>Correspondence goes directly to the review mailbox (<a href="mailto:lorecairns@proton.me">lorecairns@proton.me</a>) — email or its provider, without a third-party web form service in between. Your email address and original message are kept in that mailbox as the record of your consent and as proof for any later withdrawal request. Review emails are kept while needed for review and are retained for up to 12 months after the last correspondence on your entry so withdrawal requests can be verified, then deleted unless needed for an ongoing issue. No advertising trackers or third-party analytics run on these pages.</p>
+      <p>Keeper / contact: Sloth (L.O.R.E. Cairns) · <a href="mailto:lorecairns@proton.me">lorecairns@proton.me</a></p>
+    </section>
+  </main>
+</body>
+</html>
