@@ -13,6 +13,11 @@ Acta Diurna's `AGENTS.md`, adjusted to what is true here.
   on is `Acta-Diurna`; `Acta-Diurnas` is the first copy variant. This one is
   separate from the four public surfaces (Cairns archive, wiki, gallery, live
   Acta Diurna) and is **not published to GitHub Pages** — it has no live site.
+  - *(Dated 2026-12-22, later: it does have a live site — see Publishing below —
+    and so has `Acta-Diurnas`. "Four public surfaces" still counts the
+    destinations a visitor is routed between; these two are published variants of
+    this app, each with its own storage prefix, not new surfaces. Sloth's call,
+    2026-12-22.)*
 - Started 2026-12-22 from `Acta-Diurna` at `8c11594`, files copied without git
   history and committed fresh, because git history cannot cross between hash
   formats. Interface strings, `<title>` and README say Acta-Three.
@@ -63,6 +68,10 @@ Acta Diurna's `AGENTS.md`, adjusted to what is true here.
 - Tests (Node 24, no install step): `node --test tests/reliability.test.mjs`,
   `node --test tests/stoneDrift.test.mjs` and `node --test tests/goneSource.test.mjs`.
   At creation (2026-12-22) all three suites pass.
+  - *(Dated 2026-12-22, later: **five** suites now. `tests/linkChain.test.mjs`
+    and `tests/publicLogs.test.mjs` joined them; counts that day were
+    `publicLogs` 9, `linkChain` 8, `reliability` 87, `stoneDrift` 6,
+    `goneSource` 7. Run the commands for the live count.)*
 - Local preview: `python -m http.server 8000` from the repository root, then
   `http://localhost:8000/src/`. Use HTTP, never `file://`, when checking storage.
 - Interface strings live in `src/scripts/locale.js`. The English and Swedish
@@ -171,7 +180,20 @@ transfers; public-only verification always.)*
   never runs GnuPG — keep it that way.
 - Tests: `node --test tests/linkChain.test.mjs` alongside the other three
   suites (`reliability`, `stoneDrift`, `goneSource`). All four pass.
+  - *(Dated 2026-12-22, later: `tests/publicLogs.test.mjs` makes it five, and the
+    publish workflow's `prepare` job runs `reliability`, `publicLogs` and
+    `node tools/verify-public-chain.mjs --release` before packaging.)*
 
 *(Dated note, 2026-12-22, from writing this slice: the push guard blocks email literals and private-key header literals in added lines on all outgoing commits, and the name check blocks them across commits — so tests that need such strings construct them at runtime (e.g. joining parts or code 64) rather than writing the literal in repo text.)*
 
 *(Dated note, 2026-12-22, public logs Stage A local→release config: standalone read-only `src/public-logs.html` + viewer, `src/public-log-compose.html` compose/preview/consent card, and `src/public-logs-notice.html` notice (v1 plain starting wording drafted by Qoder from Sloth's settled rules — Sloth can edit wording freely and bump `noticeVersion` whenever he wants). `tools/verify-public-chain.mjs --release` runs in CI before packaging and refuses placeholder mailbox, GPG key, key ID, draft noticeVersion or `PLACEHOLDER-LEGAL-TEXT`. Interim review mailbox `lorecairns@proton.me` (public, in push-guard `EXEMPT`); GPG public recipient key `716816B4FD7B8C93C91B754EECFF634757F7F3E0` in config. Multi-signer `public-chain-keys.json` holds Sloth's Ed25519 key and `Qoder (agent)` public key. Public log chain starts empty — nothing becomes public without keeper review and a signed link.)*
+
+*(Dated note, 2026-12-22, later still: that surface now has its own document at
+`docs/public-logs.md` — pages, data files, the bundle rules, withdrawal, key
+scoping, the release gate, and what the chain does not prove. The notice settled
+at **v1.1** on Sloth's wording (toggles explained, no IMY mention, retention with
+a two-month ceiling, "a copy is at hand"). This repository holds the **master**
+log chain: `src/public-logs.chain.json` is the one `Acta-Diurnas` and
+`Acta-Diurna` copy byte-for-byte from blobs, so all three sites report one head.
+The publish workflow ran here first and on the siblings after, and the surface was
+browser-checked live on all three the same day at Sloth's ask.)*

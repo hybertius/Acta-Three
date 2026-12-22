@@ -12,6 +12,12 @@ browser's `localStorage`; nothing is sent anywhere.
 
 *Written 2026-12-22 as a new repository; verified against the code on that day.*
 
+*(Dated 2026-12-22, later the same day: three more pages joined the app — a public
+log viewer, a composer, and the notice a writer consents to before offering
+anything. They sit beside the private screens and never touch the pile's keys;
+[docs/public-logs.md](docs/public-logs.md) describes them. The paths listed above
+are the private app screens only.)*
+
 ## Where it comes from
 
 - **Acta Diurna** — the live app visitors land on, published at
@@ -63,6 +69,11 @@ interface name, `<title>` and locale strings say Acta-Three.
   node --test tests/stoneDrift.test.mjs
   node --test tests/goneSource.test.mjs
   ```
+
+  *(Dated note, 2026-12-22, later the same day: five suites now —
+  `tests/linkChain.test.mjs` and `tests/publicLogs.test.mjs` joined these, and the
+  publish workflow runs the reliability and public-logs suites plus
+  `node tools/verify-public-chain.mjs --release` before it packages anything.)*
 
 ## Publishing
 
