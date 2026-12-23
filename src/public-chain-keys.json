@@ -1,4 +1,6 @@
 {
   "Sloth": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAqjRcWR5DtdHoYmzb2kt+d1fCa7QwGB4dyPOt2kjOwRs=\n-----END PUBLIC KEY-----\n",
-  "Qoder (agent)": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAkvIhcei9orXHFK3FZ3gG9V3sdJNZFLSCjuOGuVsnNio=\n-----END PUBLIC KEY-----\n"
+  "Qoder (agent)": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAkvIhcei9orXHFK3FZ3gG9V3sdJNZFLSCjuOGuVsnNio=\n-----END PUBLIC KEY-----\n",
+  "Bird": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACHvG690o85V1jVpNElIFa0Tng7FykmomcDtNEFaSRCY=\n-----END PUBLIC KEY-----\n",
+  "Qoder (In Birds Domain)": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA35njFXXAe9A0J2JZhtV4fCcOGmjaPA06Bs6rAItKIEA=\n-----END PUBLIC KEY-----\n"
 }
