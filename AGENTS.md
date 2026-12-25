@@ -197,3 +197,67 @@ log chain: `src/public-logs.chain.json` is the one `Acta-Diurnas` and
 `Acta-Diurna` copy byte-for-byte from blobs, so all three sites report one head.
 The publish workflow ran here first and on the siblings after, and the surface was
 browser-checked live on all three the same day at Sloth's ask.)*
+
+*(Dated 2026-12-25: a **Harbour** repository now exists beside these surfaces, at
+<https://github.com/hybertius/L.O.R.E-Harbour> — private, Pages disabled,
+documents only, nothing built or pushed. Its `docs/harbour-ticket.md` is a
+working document, not a spec, and it changes no line of this app. Two of its
+conclusions concern the chain grammar held here: an arrival is **one entry stamp
+with no exit record**, because the door receives nothing — no visitor text, file
+or key, and no visitor key ever approaches a trust map — and a stamp is **a point
+on a visitor's own journey**, not an attribute of a harbour, so nothing becomes a
+timeline or a measure of anyone. The link format itself is unchanged; the document
+records that `KINDS` at `src/scripts/link-chain.js:11` is a closed set enforced in
+four places, so a harbour kind is a deliberate extension rather than a free value,
+and it says which places have to move together. This repository is SHA-256, as the
+Harbour is, so it is the only sibling the Harbour can speak git to. Sloth's
+sentence for the surface, which no code carries: "This is not a replacement model
+or philosophy. It's an invitation to inspect oneself and share.")*
+
+*(Dated 2026-12-25, later the same day: the note above is superseded on three of its
+four facts. The Harbour is **public and pushed** — branch `main`, three commits, level
+with `origin`. GitHub Pages is still disabled. And it is no longer documents only. What
+still holds: an arrival is one entry stamp with no exit record, and a stamp is a point
+on a visitor's own journey.
+
+- **The door is built.** `mcp/door.mjs` is a hand-rolled stdio JSON-RPC server written
+  against MCP revision **2026-07-28**, serving `server/discover`, `tools/list` and
+  `tools/call`, and refusing a legacy `initialize` with `-32601`. One tool,
+  `take-ticket`, empty input schema. It is registered on this machine in
+  `~/.qoder/settings.json` and appears in a session as the `harbour-door` server.
+- **The door does no crypto.** It reads a pre-signed stack and six ticket files at
+  startup and hands out copies from an in-memory counter; restarts re-hand copies, on
+  purpose. An empty stack answers "Leaving with nothing is a complete visit", not an
+  error. It hands an arriving visitor a `resource_link` to the live `Acta-Diurna`
+  address, not to this copy.
+- **Nothing taken today verifies anywhere else.** `scratch/` is gitignored: the stack
+  and its public key are local only, minted by `tools/pre-sign-stack.mjs` on an
+  ephemeral in-memory Ed25519 key whose private half is never written. No visitor key
+  approaches a trust map.
+- **The grammar held here is unchanged.** `KINDS` at `src/scripts/link-chain.js:11`
+  still holds `code-transfer` and `log-entry`. The spike used a fifth, spike-local copy
+  (`tools/harbour-grammar.mjs`) with `entry-ticket` added, and measured that the
+  canonical grammar refuses to sign that kind and the machine push guard rejects it
+  with "invalid kind". The four places the note above mentions are still four.
+- **The M1 gate reaches in here, and this repository is one of the four.** Before any
+  stamped chain is published, four one-line commits move as one act —
+  `src/scripts/link-chain.js:11` in each of the three Acta repositories plus
+  `~/.qoder/hooks/link-chain-verify.mjs:7` — because **no marker lifts chain
+  verification**. Until then an `entry-ticket` inside a `*.chain.json` is a guard
+  failure, not a feature, and that includes the master log chain held here. The
+  2026-12-25 visitor pass did not touch it.
+- **The chain-home question is this repository's to answer.** Open at M0: whether the
+  harbour chain lives in the Harbour repository or here beside the master log chain
+  this copy already holds. Also open: the signing key. Five documents now sit under the
+  Harbour's `docs/`: `harbour-ticket.md`, `mcp-entrance.md`, `entrance-milestones.md`,
+  `observations-template.md` and `index.md`. Read them there; they are not restated here.
+- This repository is SHA-256, as the Harbour is, so it stays the only sibling the
+  Harbour's git can speak to — note the Harbour's branch is `main` where this one is
+  `master`. The port order the Harbour document records ends here: built in
+  `Acta Diurnas`, carried to live `Acta Diurna`, then to `Acta-Three` as patch content.
+- The Harbour's `harbour-ticket.md` §14 queues README changes in these repositories —
+  naming the interchange guarantee in this copy's old README among them — and defers
+  them with its code. The 2026-12-26 retire-and-re-base of all three READMEs did not
+  apply them, and no visitor-facing harbour text was added: Sloth's call for this pass.
+  That guarantee still holds, because the backup format strings stay
+  `acta-diurna-backup` and `acta-diurna-writing`.)*
