@@ -96,8 +96,8 @@ Acta Diurna's `AGENTS.md`, adjusted to what is true here.
 - Pushing does **not** deploy. `.github/workflows/publish-static.yml` runs only
   on `workflow_dispatch` on `master`, and GitHub Pages is **not enabled** for
   this repository — running that workflow today would fail at the Pages steps.
-- Starting any workflow run is a deploy-like action: it waits for Sloth's word
-  in the conversation (`SLOTH_SAID_DEPLOY=1` marker for the push guard).
+- Starting any workflow run is a deploy-like action: it waits for Sloth's word in
+  the conversation, exactly as a push here does.
 - Only the files listed in `tools/prepare-static.mjs` would be packaged into
   `dist/`; `docs/`, `tests/` and `AGENTS.md` stay out of the package.
 
@@ -118,17 +118,23 @@ operation, otherwise after asking first, and never writing into a real pile.)*
 
 ## Push guard note for this repo
 
-As of 2026-12-22, `~/.qoder/hooks/push-guard.mjs` does **not** list `Acta-Three`
-in its `NAME_CHECKED` or `DEPLOYS_ON_PUSH` sets, so the hook's name scan will not
-run on pushes here (and a push still needs `SLOTH_SAID_PUSH=1`). Apply the name
-and email rule below by hand before pushing: scan outgoing commit messages,
-added lines and file paths, never bare `owner/repo` slugs in text — use full
-`https://github.com/…` URLs. Adding `Acta-Three` to the hook is Sloth's call.
+Pushes here wait for Sloth's word in the conversation, and they are name-checked:
+before pushing, scan the outgoing commit messages, added lines and file paths for
+real names and addresses. A chosen public handle is attribution, not exposure. A
+push never deploys this repository.
 
-*(Dated note, 2026-12-22, later: Sloth said to include it. `Acta-Three` is now in
-`NAME_CHECKED` in `push-guard.mjs` — added lines, commit messages and file paths
-are name-checked. It is deliberately **not** in `DEPLOYS_ON_PUSH`, because a push
-never deploys it; a push still waits for `SLOTH_SAID_PUSH=1`.)*
+*(Dated note, 2026-12-22, later: Sloth said to bring this repository inside the
+name check, and it is inside it — added lines, commit messages and file paths are
+scanned. It is deliberately outside the set of repositories that deploy on push.)*
+
+*(Dated note, 2026-12-28, at Sloth's word — "Do it", with the limit he had already
+set: unpublish only the amount actually needed. This section used to name the
+guard's file, the names of its internal sets, the literal permission tokens, and a
+line telling a writer how to phrase a handle so a scan would miss it. Those are
+withdrawn from published text; the rule above is what a repository needs, and the
+control's wiring stays in the hooks folder beside its own dated change log. The
+sentences remain in this file's history — withdrawing from the tip is not erasure,
+which is the reason the amount mattered.)*
 
 ## How the docs are kept
 
@@ -175,18 +181,17 @@ transfers; public-only verification always.)*
   `trustedPublicKeys` list — never accept a link's own embedded `pubKey` without
   checking it against that list. Trusted public key lists are root-of-trust:
   changes to them belong to Sloth's review.
-- The module never invokes `gpg`. The content guard in
-  `~/.qoder/hooks/push-guard.mjs` likewise verifies GPG blocks purely in JS and
-  never runs GnuPG — keep it that way.
+- The module never invokes `gpg`. The push guard's content check likewise verifies
+  GPG blocks purely in JS and never runs GnuPG — keep it that way.
 - Tests: `node --test tests/linkChain.test.mjs` alongside the other three
   suites (`reliability`, `stoneDrift`, `goneSource`). All four pass.
   - *(Dated 2026-12-22, later: `tests/publicLogs.test.mjs` makes it five, and the
     publish workflow's `prepare` job runs `reliability`, `publicLogs` and
     `node tools/verify-public-chain.mjs --release` before packaging.)*
 
-*(Dated note, 2026-12-22, from writing this slice: the push guard blocks email literals and private-key header literals in added lines on all outgoing commits, and the name check blocks them across commits — so tests that need such strings construct them at runtime (e.g. joining parts or code 64) rather than writing the literal in repo text.)*
+*(Dated note, 2026-12-22, from writing this slice: where a test needs an address-shaped or key-shaped string, it is built at runtime (e.g. joining parts or code 64) rather than written as a literal in repo text. Real addresses and key material stay out of published files — that is the house rule, whatever the local tooling also enforces.)*
 
-*(Dated note, 2026-12-22, public logs Stage A local→release config: standalone read-only `src/public-logs.html` + viewer, `src/public-log-compose.html` compose/preview/consent card, and `src/public-logs-notice.html` notice (v1 plain starting wording drafted by Qoder from Sloth's settled rules — Sloth can edit wording freely and bump `noticeVersion` whenever he wants). `tools/verify-public-chain.mjs --release` runs in CI before packaging and refuses placeholder mailbox, GPG key, key ID, draft noticeVersion or `PLACEHOLDER-LEGAL-TEXT`. Interim review mailbox `lorecairns@proton.me` (public, in push-guard `EXEMPT`); GPG public recipient key `716816B4FD7B8C93C91B754EECFF634757F7F3E0` in config. Multi-signer `public-chain-keys.json` holds Sloth's Ed25519 key and `Qoder (agent)` public key. Public log chain starts empty — nothing becomes public without keeper review and a signed link.)*
+*(Dated note, 2026-12-22, public logs Stage A local→release config: standalone read-only `src/public-logs.html` + viewer, `src/public-log-compose.html` compose/preview/consent card, and `src/public-logs-notice.html` notice (v1 plain starting wording drafted by Qoder from Sloth's settled rules — Sloth can edit wording freely and bump `noticeVersion` whenever he wants). `tools/verify-public-chain.mjs --release` runs in CI before packaging and refuses placeholder mailbox, GPG key, key ID, draft noticeVersion or `PLACEHOLDER-LEGAL-TEXT`. Interim review mailbox `lorecairns@proton.me` (public by design); GPG public recipient key `716816B4FD7B8C93C91B754EECFF634757F7F3E0` in config. Multi-signer `public-chain-keys.json` holds Sloth's Ed25519 key and `Qoder (agent)` public key. Public log chain starts empty — nothing becomes public without keeper review and a signed link.)*
 
 *(Dated note, 2026-12-22, later still: that surface now has its own document at
 `docs/public-logs.md` — pages, data files, the bundle rules, withdrawal, key
