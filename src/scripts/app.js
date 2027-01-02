@@ -1309,12 +1309,15 @@ appRoot.addEventListener("click", async (event) => {
     case "export-stones": {
       const contents = state.stones.map((stone) => {
         const source = landings.find((landing) => landing.id === stone.sourceId);
-        return `${stone.text}\n\n${source ? `${source.author} — ${source.title} (${t("home.excerpt")})\n${source.url}` : stone.kind === "saved" ? t("pile.gone") : t("export.ownWords")}\n${t("export.saved")}: ${stone.createdAt}`;
+        const caption = source
+          ? `${source.author} — ${source.title} (${t("home.excerpt")})\n> ${source.url}`
+          : stone.kind === "saved" ? t("pile.gone") : t("export.ownWords");
+        return `${stone.text}\n\n> ${caption}\n\n*${t("export.saved")}: ${stone.createdAt}*`;
       }).join("\n\n---\n\n");
-      const url = URL.createObjectURL(new Blob([`${t("export.title")}\n\n${contents}\n`], { type: "text/plain;charset=utf-8" }));
+      const url = URL.createObjectURL(new Blob([`# ${t("export.title")}\n\n${contents}\n`], { type: "text/markdown;charset=utf-8" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `acta-diurna-${state.locale}-${domain.localDateKey(new Date())}.txt`;
+      link.download = `acta-diurna-${state.locale}-${domain.localDateKey(new Date())}.md`;
       link.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       statusRegion.textContent = t("notice.exported");

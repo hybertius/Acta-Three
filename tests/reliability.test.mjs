@@ -434,6 +434,23 @@ test("backup export preserves excerpt attribution and its source-reference snaps
   const data = openTab(browser).createBackup(); assert.equal(data.sources[0].author, "New Traveler"); assert.equal(data.sources[0].title, "A Note On Size");
 });
 
+test("the reading copy exports as Markdown with the caption beside the words", async () => {
+  const browser = createBrowser();
+  store(browser, STONES_KEY, [stone("own", "My exact words"), { ...stone("excerpt", "Quoted words"), kind: "saved", sourceId: "size" }]);
+  const tab = openTab(browser); await settle(); await tab.click("export-stones");
+  const [download] = browser.downloads;
+  assert.match(download.name, /^acta-diurna-en-\d{4}-\d{2}-\d{2}\.md$/, "the take-home is a Markdown file");
+  assert.doesNotMatch(download.text, /^---/, "no front matter and no leading rule");
+  assert.equal(download.text.split("\n")[0], "# My pile — Acta-Three", "the file opens with a heading");
+  assert.ok(download.text.includes("My exact words\n\n> My own words\n"), "own words sit in the caption position");
+  assert.ok(download.text.includes("> New Traveler — A Note On Size (excerpt)\n> https://"), "a caption keeps its own quoted lines");
+  assert.ok(download.text.includes("*Saved: 2026-12-07T09:00:00.000Z*"), "the stamp is styled, not bare");
+  assert.equal(download.text.split("\n\n---\n\n").length, 2, "one rule between two stones, none trailing");
+  tab.changeLocale("sv"); browser.downloads.length = 0; await tab.click("export-stones");
+  assert.match(browser.downloads[0].name, /^acta-diurna-sv-\d{4}-\d{2}-\d{2}\.md$/);
+  assert.equal(browser.downloads[0].text.split("\n")[0], "# Min hög — Acta-Three", "headings follow the locale, so no digest of this file is stable");
+});
+
 test("preview and cancellation restore nothing and preserve both unfinished forms", async () => {
   const browser = createBrowser(); const tab = openTab(browser); tab.state.draft = "Own unfinished words"; tab.state.planDraft.notes = "Own unfinished plan"; tab.show("planner");
   await tab.chooseBackup(backup([plan("incoming")], [stone("incoming")], checkpoint()));
